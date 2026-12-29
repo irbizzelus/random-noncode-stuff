@@ -8,7 +8,7 @@
 
 <p align="right"> Use this icon to view weapon category chapters: <img width="286" height="71"  src="https://raw.githubusercontent.com/irbizzelus/random-noncode-stuff/main/Gilza_pics/headings_icon.png"> </p>
 
-Stats are updated for Gilza version: 2.8.2
+Stats are updated for Gilza version: 3.0
 
 # Weapon damage:
 All weapons in Gilza are assigned to a specific "damage class" instead of each having a unique damage value. This was done for ease of understanding of damage breakpoints, weapon modifications (using attachments), and for ease of balancing.
@@ -20,17 +20,20 @@ Damage breakpoints are usually setup against light and heavy SWAT's, but with so
 The 155 damage class used by some weapons is the only exception to this strict setup, as it's actually based on a 150 damage breakpoint, but has some extra damage on top for easier weapon modifications.
 
 # General weapon handling updates:
+
 ## Recoil: general changes
 All weapons' recoil was overall increased. However, first 5 bullets fired from your weapon will have reduced recoil, so firing in short controlled burst is beneficial, especially at longer ranges. Reduced recoil for first 5 bullets does not apply to Shotguns, Snipers, and Pistols with single shot fire mode.
 
-Amount of recoil now depends on your weapon's base stability value - stability value that you see whenever you purchase a weapon, before skills and/or weapon attachments were applied. Lower base stability means higher overall recoil, relative to other weapons in the same category. Because of these changes, 2 weapons of the same category with identical stability values after skills/attachments __will__ feel different, if their base stability stats are different. Overall weapon kick depends on the weapon category, so 2 weapons with same stability stat __will__ have different recoil if one of them is an Assault rifle and another is an LMG.
+Amount of recoil kick now depends heavily on your weapon's base stability value - stability value that you see whenever you purchase a weapon, before skills and/or weapon attachments were applied. Lower base stability means higher overall recoil, relative to other weapons in the same weapon category. Because of these changes, 2 weapons of the same category with identical stability values after skills/attachments __will__ feel different, if their base stability stats are different. Same goes for identical stability stats between 2 weapons of different weapon categories, because overall recoil kick is different for every weapon category. A SMG will have much less kick at 24 stability than a LMG with 52 stability.
 
 Horizontal recoil will now always favor weapons into a certain predefined direction - either left or right. Horizontal recoil will never jump from left to right (and vice versa), but the pull to whichever direction, is overall stronger than in the base game.
 
-Weapon attachments and/or skills now affect weapon recoil 2x less. In vanilla upgrading a weapon from 0 to 100 stability with attachments/skills effectively reduced weapon camera recoil by 6x times. Max possible improvement you can get now is 3x. This makes basic stability stat more important when choosing a weapon, and makes it harder to make it into a "laser" gun.
+In vanilla PD2, after firing a full auto weapon for too long vertical recoil would get cutoff completely leaving you with just horizontal recoil. Now, whenever such point is reached, both vertical and horizontal recoil is instead reduced to 10% of it's power, and the reduction is gradual instead of being an instant switch. This is mostly noticable with extremely high recoil weapons like LMGs, or while "Bulletstorm" skill is active.
+
+Weapon attachments and/or skills now affect weapon recoil 2x less. In vanilla upgrading a weapon from 0 to 100 stability with attachments/skills effectively reduced weapon recoil kick by 6x times. Max possible improvement you can get now is 3x. This makes basic stability stat more important when choosing a weapon, and makes it harder to turn it into a "laser" gun.
 
 ## Recoil: new compensation
-Whenever you hold the trigger your weapon's recoil forces your camera to climb up. If you stop holding the trigger, your camera will go down to where-ever you were aiming at the start of the trigger pull. This mechanic is almost completely gone now, because weapons have more overall recoil, and after a lengthy burst your camera would come back down to the floor. 
+In vanilla PD2, whenever you hold the trigger your weapon's recoil forces your camera to climb up. If you stop holding the trigger, your camera will go down to where-ever you were aiming at the start of the trigger pull. This mechanic is almost completely gone now, because weapons have more overall recoil, and after a lengthy burst your camera would come back down to the floor. 
 Compensation still exists for weapons with extremely low recoil however, for the first couple of shots. So, if you are using your weapon in single-fire or firing in short bursts, it will feel better to use for longer ranges.
 
 **Compensation visuals** (GIF's make take some time to load)
@@ -41,16 +44,16 @@ Compensation still exists for weapons with extremely low recoil however, for the
 -----
 
 ## Hip-fire adjustments:
-Recoil during hip-fire now has a 36 stability point penalty, and accuracy during hip-fire now has a 20 accuracy point penalty. Both changes were done to incentivize aiming down sights at mid ranges.  
+Recoil during hip-fire now has a 36 stability point penalty, and accuracy during hip-fire now has a 20 accuracy point penalty. Both changes were done to incentivize aiming down sights at mid-long ranges.  
 Technician's "Fire Control" skill can remove both of these penalties.  
 While bipoded both of these penalties are ignored.
 
 ## Burst-Fire
 Burst-fire mode was added to some weapons, and is available on them by default. Burst-fire mode attachment was removed from all weapons that don't have burst fire by default. Every weapon with burst-fire functionality will have a description with information on the burst-fire mode, like burst bullet count, or if the burst itself may have a different rate of fire during the burst.  
+
 To select burst-fire mode, use your fire mode keybind. Order of fire mode cycling is as follows: single->burst->full auto.  
 Burst-Fire has lower overall DPS than full auto fire mode (roughly 25% less DPS), due to slightly increased delays in-between bursts.  
 If a skill has a limit to what fire mode it can work with, burst-fire is counted as a separate fire mode - so if such skill does not specify support for burst-fire mode, it does not work with it.    
-Burst fire has 2nd highest accuracy and best recoil out of all weapon fire-mode options.
 
 ## Fire mode penalties:  
 Different fire modes have different accuracy penalties, but single-fire has no penalties at all. These penalties are applied only when your weapon is switched to a specific fire mode - switching your weapon's fire mode during the heist, will negate this penalty, for as long as your weapon's fire mode is set to single-fire. This was done to make fire mode toggling mid match an actually useful mechanic, since you are now incentivized to switch to single-fire for long range (most likely sniper) takedowns. Fire mode penalties are not applied while bipoded.  
@@ -72,8 +75,6 @@ This system is also enabled for burst-fire mode.
 * A LOT of weapon attachments were rebalanced.
 * Mag increasing attachments will now slow down your reload speed.
 * Some attachments like Stocks and Foregrips can now speed up your reload speed.
-* All scopes no longer have accuracy/stability bonuses - you can choose whichever optic you like the look of more, as long as it fits your concealment requirement.
-* Scopes on Sniper rifles will now have "logical" concealment - since snipers are starting with a huge 4x zoom optic, switching to a red dot should give you more concealment, don't you think?
 * Every shotgun will now deal a minimal % of it's damage with every shot - the % depends on the shotgun type. To deal full damage all pellets from the shot need to connect to the target. For a more detailed breakdown of new shotgun damage mechanics go to the shotgun tab bellow.
 
 ## Improved flashlights
@@ -85,15 +86,20 @@ Visuals:
 | -------- | -------- |
 |  ![](https://raw.githubusercontent.com/irbizzelus/random-noncode-stuff/refs/heads/main/Gilza_pics/Weapon_Images/Vanilla%20Flashlight.jpg)  | ![](https://raw.githubusercontent.com/irbizzelus/random-noncode-stuff/refs/heads/main/Gilza_pics/Weapon_Images/Gilza%20Flashlight.jpg)  |
 
+## Scopes and Sights
+- Scope name strings were updated and now optic's zoom is mentioned before the optic's name, allowing for easier comparison.
+- Removed all accuracy and stability stats from scopes to improve variety.
+- Concealment stats on most optics were updated. Concealment is now firstly based on optic's zoom level, and then on it's overall sight picture (how bulky it is on the screen). The more clear the overall sight picture is, the worse it's concealment. This might not make sense in some cases, where a big scope might have a relatively low concealment penalty, but this should provide a better overall variety of scope selection. Might even make you want to use iron sights.
+
 # New bipod deploy system
 [![Video preview](https://www.youtube.com/watch?v=y8_BJ50YIng)](https://www.youtube.com/watch?v=y8_BJ50YIng)
 
-This change only affects LMG's in vanilla.
+All bipod changes were made for and tested with vanilla LMG's, so they might not function correctly with other bipod'able custom weapons.
 - Placement detection updated to allow for easier bipod placement on all surfaces.
-- While bipoded, weapon is now forced into aim down sights stance, which supports vanilla scope options on vanilla LMGs.
+- While bipoded, weapon is now forced into aim down sights stance, which supports vanilla scope options on vanilla LMGs. The zoom level is only applied if user is requesting ADS with a button hold/press, or if weapon was ADS'ed before bipod entry. While zoom level isn't applied the scope is used with pure 1x default zoom, allowing any optic to function as 1x scope.
 - Bipoded weapons can now be mantled on walls at 45 degree angles to allow for corner peaking (and for some style points).
 - Accuracy bonus of +40 points is applied whenever the bipod is fully deployed.
-- Bipod deploy is now split into 2 modes: automatic deploy and manual deploy.
+- Bipod deploy is now split into 2 modes: automatic deploy and manual deploy. They can be configured in Gilza's mod options, allowing you to choose if you want to only have one specific type, or use the default "Combined" mode which allows for manual but always tries to auto-deploy.
 
 #### Manual deploy
 - Acts exactly like bipod deploy does in vanilla - on bipod keybind press, bipod is deployed with limited camera movement and without being able to do certain interactions.
@@ -159,7 +165,7 @@ Damage class adjusting ammunition was added to some weapons - this ammunition at
 
 Other attachment updates/additions:
 * Gewehr3's CQB and Sniper kits have new updated values: CQB kit now has reduced damage class (200) with increases to other stats, while the Sniper kit acts like an AP kit
-* 7.62 Little Friend and Byk-1 now have a High velocity round for their underbarrel launchers - this round increases grenade travel speed by 3x with a 20% ammo pick up cost. Note: only works if you are the lobby host, otherwise reverts itself to standard round stats.
+* 7.62 Little Friend and Byk-1 now have a High velocity round for their underbarrel launchers - this round increases grenade travel speed by 5x with a 25% ammo pick up cost. Note: only works if you are the lobby host, or if lobby host is also running Gilza, otherwise reverts itself to standard round stats.
 * M308 and Galant rifles now have AP rounds - similar to AP kits, but they are categorized as a separate ammunition attachment.
 
 # Shotguns:
@@ -204,6 +210,7 @@ Additional stats, like damage-over-time damage/duration, and ammo pick up change
 * **Tombstone slug**: Now deals an extremely low % of enemy's health with poison, with extremely short intervals between damage ticks. Poison stun-locks enemies during the full poison duration. Added guaranteed enemy stagger on hit. Added multi-enemy penetration. Added 50% chance to pierce body armor. Added damage range buff of 20%. Pellet amount reduced to 6. Helpful for low damage class shotguns, and/or vampire-like-regen perks. 
 
 # Light machine guns:
+LMG's will now be better at long range bipoded support, but slightly worse at point blank ranges. All the following changes should provide a more defensive playstyle, especially if used with new "Slow and Steady" skill. 
 
 ### General LMG updates
 * Breakpoints and time to kill were kept the same, except for M60 that now has highest damage per shot but extremely slow rate of fire, allowing for new breakpoints with certain skill combos.
@@ -217,11 +224,7 @@ Additional stats, like damage-over-time damage/duration, and ammo pick up change
 * Progressive increase in damage for the next 10 meters
 * 150% max damage at and after max range
  
-Note: LMG's that don't have bipods don't have damage drop-off - they always deal their damage at any range.
-
-### Summary
-LMG's will now be better at long range bipoded support, but slightly worse at point blank ranges. All of the changes above should provide a more defensive playstyle, especially if used with new "Slow and Steady" skill.
-
+Note: LMG's that don't have bipods don't have damage drop-off - they deal same damage at any range.
 
 # Sniper rifles:
 
@@ -229,7 +232,7 @@ LMG's will now be better at long range bipoded support, but slightly worse at po
 * Damage drop-off removed, they now deal same damage regardless of distance.
 * Can now one-shot headshot any enemy (except Dozers and cpt. Winters).
 * Now balanced around BODYSHOTS, and how many bullets it takes to kill enemies in the body. This makes most snipers a great option for people with lazy aim. (for those who prefer to pop heads, use semi-auto snipers)
-* All sniper rifles that come by default with a scope had their conceamnet stat decreased by 1, but all scope attachments will now increase your total concealment instead of reducing it, allowing you to use a holo sight instead of the default scope without losing concealment (because this makes no sense in vanilla).
+* Updated conceamnet stats for most scope attachments.
 * Wallbang'ing was removed from all snipers with 1300 and less damage to make higher end sniper rifles have something unique going for them.
 
 ### New damage classes
@@ -243,25 +246,27 @@ LMG's will now be better at long range bipoded support, but slightly worse at po
 |The 50cal|6500 dmg|1|1|1 |1 |The one and only Dozer-buster. Takes 2 bodyshots to kill a dozer, minigun versions take 4. Double bullet amount for DS difficulty.|
 
 # All akimbo weapons:
+
 ### General Akimbo updates
-* Stability/accuracy/concealment stats are now copied 1 to 1 from non-akimbo counterparts
 * Damage is cut in half compared to non-akimbo counterparts, to compensate for the act of firing two shots at the same time. Otherwise revolvers with 450 damage would waste their ammo in under a minute. Ammo pick up is compensated for this change.
-* Whenever you fire akimbo weapons, shots from both guns will land in the same location, and the delay between those 2 shots is removed. This was done to improve overall reliability with akimbo weapons if they are used in semi automatic mode and/or used at longer ranges.
 * All akimbos have 1.3x faster rate of fire and 1.5x more total ammo relative to their non-akimbo counterparts.
+* Stability/accuracy/concealment stats are now copied 1 to 1 from non-akimbo counterparts.
+* Whenever you fire akimbo SMGs and Pistols, shots from both guns will land in the same location, and the delay between those 2 shots is removed. This was done to improve overall reliability with akimbo weapons if they are used in semi automatic mode and/or used at longer ranges.
 
 # Pistols:
+Pistols are now a comfortable alternative for mid ranges, while SMG's and shotguns are better up close and snipers are better at longer ranges.
 
 ### General Pistol updates
 * Now have no damage drop-off, which makes them more effective at longer distances than SMG's.
 * Rate of fire for all pistols was updated to overall lower values, to compensate more reliable breakpoints, and new pistol skills.
-
-Pistols are now a comfortable alternative for mid ranges, while SMG's and shotguns are better up close and snipers are better at longer ranges.
 
 ### New attachments
 * Broomstick's long barrel is now an AP kit.
 * Matever .357 revolver (including akimbo version) can now use AP rounds, similar to an AP kit.
 * White Streak and Baby Deagle (including akimbo versions) can now use AP rounds, similar to an AP kit. They come in 2 versions - standard and low velocity.
 * Strix's low velocity slide was changed into a damage class conversion kit.
+
+### Recoil note
 * Unlike all other weapon types in Gilza, pistols have 2 distinct recoil presets - standard and revolver. Revolver recoil is only used by 450+ dmg pistols (aka revolvers) to make them feel more like the hand cannons that they are designed to be, while all other pistols have fairly easy to control recoil.
 
 ### New damage classes
@@ -275,8 +280,9 @@ Pistols are now a comfortable alternative for mid ranges, while SMG's and shotgu
 |250 dmg|1|2|Heavy and reliable pistols, best all around if user is accurate.|
 |450 dmg|1|1|Revolvers. Ammo related skills recommended.|
 
-The Peacemaker .45 revolver has a damage class of 650, which allows it to one-shot bodyshot light swats, and 2 shot bodyshot tazers without skill investments, it can also hit enemies through each other and can pierce enemy body armor by default. All of this was done to compensate it's god-awful reload speed. It has 10% less ammo pick up than other revolvers, but all other stats are revolver-like.    
-The Pipette Mk.2 pistol was given 1000 damage and multi enemy penetration. If combined with body AP skills and "Trigger Happy" this pistol can one-shot-bodyshot all enemies besides cloakers, and do collaterals easily. All of this to compensate it's rate of fire of 27 rounds per minute. 
+### Individual tweaks
+* The Peacemaker .45 revolver has a damage class of 650, which allows it to one-shot bodyshot light swats, and 2 shot bodyshot tazers without skill investments, it can also hit enemies through each other and can pierce enemy body armor by default. All of this was done to compensate it's god-awful reload speed. It has 10% less ammo pick up than other revolvers, but all other stats are revolver-like.    
+* The Pipette Mk.2 pistol was given 1000 damage and multi enemy penetration. If combined with body AP skills and "Trigger Happy" this pistol can one-shot-bodyshot all enemies besides cloakers, and do collaterals easily. All of this to compensate it's rate of fire of 27 rounds per minute. 
 
 # Sub machine guns:
 
@@ -287,7 +293,7 @@ The Pipette Mk.2 pistol was given 1000 damage and multi enemy penetration. If co
 * Progressive decrease in damage for the next 12 meters
 * 70% damage at, and after max range
 
-These changes make SMG's a more distinct CQB category. While being extremely effective, both in DPS and ammo economy, at point blank ranges, they will loose their fire power really quickly at longer distances. If you want to have more firepower at range use pistols or snipers.
+These changes make SMG's a more distinct CQB category. While being extremely effective, both in DPS and ammo economy, at point blank ranges, they will lose their fire power really quickly at longer distances. If you want to have more firepower at range use pistols or snipers.
 
 ### New damage classes
 |Damage class|Headshots to kill a light swat|Headshots to kill a heavy swat|Notes|
@@ -307,11 +313,12 @@ These changes make SMG's a more distinct CQB category. While being extremely eff
 * Mark 10 and it's akimbo version can now use AP rounds.
 
 # Specials:
+
 ### Bows/crossbows:
 * Added body armor piercing to all bows and crossbows by default.
-* Updated damage/accuracy/stability stats, so bows and crossbows would feel slightly more different one from another.
+* Updated damage/accuracy/stability stats, so bows and crossbows would feel slightly more different from each other.
 * Both bows and crossbows can now gain benefit from "Body Expertise" skill, allowing you to rely only on bodyshots if you use this combo.
-* Fixed stats for some bows that displayed incorrect information.  
+* Fixed stats for some bows that could display incorrect information.  
 
 ### OVE9000 Saw:
 * Allows for reloads at any time.
@@ -349,12 +356,13 @@ Body expertise skill works wonders with these weapons.
 * Added a high velocity grenade to almost all GL's.
 
 #### Grenade launcher's ammunition with noticeable differences:
-* High velocity rounds: New grenade type (not available on Basilisk 3V and Arbiter grenade launchers). Grenade's travel speed is tripled at a cost of 20% ammo pick up. Other stats are identical to standard frag round. NOTE: does not work as a client, because host handles projectiles in PD2 and i can't do anything about it. What i can do, is make your ammo pick up identical to the standard frag round if you are playing as a client, so you wouldn't have to worry about swapping nade types all the time.
+* High velocity rounds: New grenade type (not available on Basilisk 3V and Arbiter grenade launchers). Grenade's travel speed is 5x'ed at a cost of 25% ammo pick up. Other stats are identical to standard frag round. NOTE: does not work properly while playing as client, because host handles projectiles in PD2. If host has Gilza installed, it will function correctly, but otherwise it will just revert back to acting like a standard round, without the ammo pickup penalty.
 * Poison grenades: practically can't kill anything, BUT the damage over time effect is now longer, and during IT'S FULL DURATION enemies are now stun locked in the vomiting animation. This makes poison an extremely effective slow-down/crowd control tool, especially if you use it in chokes, or on enemies that are really far away. Also keeping your grinder/anarchist regen is even easier now. Ammo pick up is extremely low, and max ammo is reduced heavily to compensate new CC power.
 * Incendiary grenades: Ammo pick up is reduced by a bit more than in the base game.
 * Sting grenades (the shotgun-like one) now provide a higher ammo pick up rate, provide multi-enemy and body AP. They also increase total ammo capacity and reload speed for non-underbarrel launchers. 
 
 # Throwables:
+
 ### General updates:
 * All "projectile" throwables like knives, shurikens etc. can now penetrate enemy body armor by default.
 * All throwables can now be picked up from ammo boxes if you have any perk with 6th common perk card maxed out, but pick up rate is different for every throwable. Pick up rates can be found in throwable descriptions.
